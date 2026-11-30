@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "package": "dev.isxander.xso.mixins",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CyclingControlAccessor",
+    "MinecraftClientMixin",
+    "OptionImplAccessor",
+    "OptionImplBuilderMixin",
+    "OptionImplMixin",
+    "SliderControlAccessor",
+    "SodiumOptionsGUIAccessor",
+    "compat.iris.SodiumOptionsGUIMixin",
+    "compat.sodiumextra.SliderControlExtAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

@@ -1,0 +1,36 @@
+package dev.isxander.xso;
+
+import dev.isxander.xso.mixins.OptionImplAccessor;
+import dev.isxander.yacl3.api.Binding;
+import org.embeddedt.embeddium.api.options.structure.Option;
+import org.embeddedt.embeddium.api.options.structure.OptionBinding;
+import org.embeddedt.embeddium.api.options.structure.OptionStorage;
+
+public class SodiumBinding<S, T> implements Binding<T> {
+    private final OptionBinding<S, T> sodiumBinding;
+    private final OptionStorage<S> sodiumStorage;
+
+    public SodiumBinding(Option<T> sodiumOption) {
+        this(((OptionImplAccessor<S, T>) sodiumOption).getBinding(), (OptionStorage<S>) sodiumOption.getStorage());
+    }
+
+    public SodiumBinding(OptionBinding<S, T> sodiumBinding, OptionStorage<S> sodiumStorage) {
+        this.sodiumBinding = sodiumBinding;
+        this.sodiumStorage = sodiumStorage;
+    }
+
+    @Override
+    public void setValue(T value) {
+        sodiumBinding.setValue(sodiumStorage.getData(), value);
+    }
+
+    @Override
+    public T getValue() {
+        return sodiumBinding.getValue(sodiumStorage.getData());
+    }
+
+    @Override
+    public T defaultValue() {
+        return getValue();
+    }
+}
