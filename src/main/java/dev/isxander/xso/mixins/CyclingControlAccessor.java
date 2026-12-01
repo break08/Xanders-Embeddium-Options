@@ -1,6 +1,6 @@
 package dev.isxander.xso.mixins;
 
-import org.embeddedt.embeddium.api.options.control.CyclingControl;
+import me.jellysquid.mods.sodium.client.gui.options.control.CyclingControl;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 

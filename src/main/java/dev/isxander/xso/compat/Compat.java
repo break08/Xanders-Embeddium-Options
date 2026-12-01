@@ -1,6 +1,6 @@
 package dev.isxander.xso.compat;
 
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.ModList;
 
 public class Compat {
     public static final boolean SODIUM_EXTRA = mod("embeddium_extra");

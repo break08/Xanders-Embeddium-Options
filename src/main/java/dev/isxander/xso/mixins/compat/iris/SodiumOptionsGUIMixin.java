@@ -2,8 +2,8 @@ package dev.isxander.xso.mixins.compat.iris;
 
 
 import dev.isxander.xso.compat.NeOculusCompat;
-import org.embeddedt.embeddium.api.options.structure.OptionPage;
-import org.embeddedt.embeddium.impl.gui.EmbeddiumVideoOptionsScreen;
+import me.jellysquid.mods.sodium.client.gui.options.OptionPage;
+import org.embeddedt.embeddium.gui.EmbeddiumVideoOptionsScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Unique;

@@ -9,6 +9,15 @@ import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import dev.isxander.yacl3.impl.controller.EnumControllerBuilderImpl;
+import me.jellysquid.mods.sodium.client.SodiumClientMod;
+import me.jellysquid.mods.sodium.client.data.fingerprint.HashedFingerprint;
+import me.jellysquid.mods.sodium.client.gui.SodiumGameOptions;
+import me.jellysquid.mods.sodium.client.gui.options.OptionPage;
+import me.jellysquid.mods.sodium.client.gui.options.TextProvider;
+import me.jellysquid.mods.sodium.client.gui.options.control.CyclingControl;
+import me.jellysquid.mods.sodium.client.gui.options.control.SliderControl;
+import me.jellysquid.mods.sodium.client.gui.options.control.TickBoxControl;
+import me.jellysquid.mods.sodium.client.gui.options.storage.OptionStorage;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.AlertScreen;
@@ -16,16 +25,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.OptionEnum;
-import org.embeddedt.embeddium.api.options.control.CyclingControl;
-import org.embeddedt.embeddium.api.options.control.SliderControl;
-import org.embeddedt.embeddium.api.options.control.TickBoxControl;
-import org.embeddedt.embeddium.api.options.structure.OptionPage;
-import org.embeddedt.embeddium.api.options.structure.OptionStorage;
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.impl.data.fingerprint.HashedFingerprint;
-import org.embeddedt.embeddium.impl.gui.EmbeddiumOptions;
-import org.embeddedt.embeddium.impl.gui.EmbeddiumVideoOptionsScreen;
-import org.embeddedt.embeddium.impl.gui.options.TextProvider;
+import org.embeddedt.embeddium.gui.EmbeddiumVideoOptionsScreen;
+import org.embeddedt.embeddium.render.ShaderModBridge;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
@@ -34,7 +35,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
 
-import static org.embeddedt.embeddium.api.options.structure.OptionFlag.*;
+import static me.jellysquid.mods.sodium.client.gui.options.OptionFlag.*;
 
 public class XandersSodiumOptions {
     private static boolean errorOccured = false;
@@ -59,7 +60,7 @@ public class XandersSodiumOptions {
 
             builder.category(XsoConfig.getConfigCategory());
 
-            if (Compat.IRIS && org.embeddedt.embeddium.impl.render.ShaderModBridge.isShaderModPresent()) {
+            if (Compat.IRIS && ShaderModBridge.isShaderModPresent()) {
                 builder.category(NeOculusCompat.replaceShaderPackPage());
             }
 
@@ -75,7 +76,7 @@ public class XandersSodiumOptions {
                 XsoConfig.INSTANCE.save();
             });
 
-            var options = Embeddium.options();
+            var options = SodiumClientMod.options();
             if (!options.notifications.hasSeenDonationPrompt) {
                 HashedFingerprint fingerprint = null;
 
@@ -83,7 +84,7 @@ public class XandersSodiumOptions {
                     fingerprint = HashedFingerprint.loadFromDisk();
                 } catch (Throwable var5) {
                     Throwable t = var5;
-                    Embeddium.logger().error("Failed to read the fingerprint from disk", t);
+                    SodiumClientMod.logger().error("Failed to read the fingerprint from disk", t);
                 }
 
                 if (fingerprint != null) {
@@ -92,10 +93,10 @@ public class XandersSodiumOptions {
                     if (now.isAfter(threshold)) {
                         options.notifications.hasSeenDonationPrompt = true;
                         try {
-                            EmbeddiumOptions.writeToDisk(options);
+                            SodiumGameOptions.writeToDisk(options);
                         } catch (IOException var4) {
                             IOException e = var4;
-                            Embeddium.logger().error("Failed to update config file", e);
+                            SodiumClientMod.logger().error("Failed to update config file", e);
                         }
                         //return new DonationPrompt(builder.build().generateScreen(prevScreen));
                     }
@@ -151,7 +152,7 @@ public class XandersSodiumOptions {
         }
     }
 
-    private static <T> Option<?> convertOption(org.embeddedt.embeddium.api.options.structure.Option<T> sodiumOption) {
+    private static <T> Option<?> convertOption(me.jellysquid.mods.sodium.client.gui.options.Option<T> sodiumOption) {
         try {
             if (sodiumOption.getName().contains(Component.nullToEmpty("Fullscreen Resolution"))) {
                 // Halt debugger so i can step by step
@@ -200,7 +201,7 @@ public class XandersSodiumOptions {
 
     // nasty, nasty raw types to make the compiler not commit die
     @SuppressWarnings({"rawtypes", "unchecked"})
-    private static <T> void addController(dev.isxander.yacl3.api.Option.Builder<T> yaclOption, org.embeddedt.embeddium.api.options.structure.Option<T> sodiumOption) {
+    private static <T> void addController(dev.isxander.yacl3.api.Option.Builder<T> yaclOption, me.jellysquid.mods.sodium.client.gui.options.Option<T> sodiumOption) {
         if (sodiumOption.getControl() instanceof TickBoxControl) {
             yaclOption.controller(opt -> (dev.isxander.yacl3.api.controller.ControllerBuilder<T>) TickBoxControllerBuilder.create((Option<Boolean>) opt));
             return;
@@ -234,7 +235,7 @@ public class XandersSodiumOptions {
         throw new IllegalStateException("Unsupported Sodium Controller: " + sodiumOption.getControl().getClass().getName());
     }
 
-    private static <T> List<OptionFlag> convertFlags(org.embeddedt.embeddium.api.options.structure.Option<T> sodiumOption) {
+    private static <T> List<OptionFlag> convertFlags(me.jellysquid.mods.sodium.client.gui.options.Option<T> sodiumOption) {
         List<OptionFlag> flags = new ArrayList<>();
 
         if (sodiumOption.getFlags().contains(REQUIRES_RENDERER_RELOAD)) {

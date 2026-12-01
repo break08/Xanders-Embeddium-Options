@@ -2,8 +2,8 @@ package dev.isxander.xso.mixins;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.isxander.xso.utils.ClassCapture;
-import org.embeddedt.embeddium.api.options.structure.OptionImpl;
-import org.embeddedt.embeddium.api.options.structure.OptionStorage;
+import me.jellysquid.mods.sodium.client.gui.options.OptionImpl;
+import me.jellysquid.mods.sodium.client.gui.options.storage.OptionStorage;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;

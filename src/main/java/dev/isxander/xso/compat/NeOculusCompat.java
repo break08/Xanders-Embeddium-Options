@@ -3,6 +3,7 @@ package dev.isxander.xso.compat;
 import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.impl.controller.DropdownStringControllerBuilderImpl;
+import me.jellysquid.mods.sodium.client.gui.options.OptionPage;
 import net.irisshaders.iris.Iris;
 import net.irisshaders.iris.gui.screen.ShaderPackScreen;
 import net.minecraft.Util;
@@ -10,8 +11,7 @@ import net.minecraft.client.Minecraft;
 
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.network.chat.Component;
-import net.neoforged.fml.loading.FMLPaths;
-import org.embeddedt.embeddium.api.options.structure.OptionPage;
+import net.minecraftforge.fml.loading.FMLPaths;
 
 import java.io.IOException;
 
@@ -84,7 +84,7 @@ public class NeOculusCompat {
                     .option(ButtonOption.createBuilder()
                             .name(Component.translatable("options.iris.openShaderPackFolder"))
                             .description(OptionDescription.of(Component.translatable("options.iris.openShaderPacksFolder.description")))
-                            .action((screen, opt) -> Util.getPlatform().openPath(FMLPaths.GAMEDIR.get().resolve("shaderpacks/")))
+                            .action((screen, opt) -> Util.getPlatform().openFile(FMLPaths.GAMEDIR.get().resolve("shaderpacks/").toFile()))
                             .build())
                     .option(LabelOption.create(Component.translatable("options.iris.shaderPackOptions")))
                     .option(enableShaders)

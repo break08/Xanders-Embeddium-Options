@@ -4,7 +4,7 @@ import dev.isxander.xso.XandersSodiumOptions;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import org.embeddedt.embeddium.impl.gui.EmbeddiumVideoOptionsScreen;
+import org.embeddedt.embeddium.gui.EmbeddiumVideoOptionsScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
