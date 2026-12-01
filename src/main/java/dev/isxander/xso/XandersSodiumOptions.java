@@ -121,10 +121,23 @@ public class XandersSodiumOptions {
         }
     }
 
+    private static boolean isIrisShaderPage(OptionPage page) {
+        Component name = page.getName();
+        if (name.contains(Component.translatable("options.iris.shaderPackSelection"))) {
+            return true;
+        }
+        return name.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc
+                && tc.getKey().equals("options.iris.shaderPackSelection");
+    }
+
     @Nullable
     private static ConfigCategory convertCategory(OptionPage page, EmbeddiumVideoOptionsScreen sodiumOptionsGUI) {
         try {
             if (page.getName().contains(Component.literal("LambDynamicLights"))) {
+                return null;
+            }
+
+            if (Compat.IRIS && isIrisShaderPage(page)) {
                 return null;
             }
 
