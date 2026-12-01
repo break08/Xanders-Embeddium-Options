@@ -67,22 +67,15 @@ minecraft {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = "Modrinth"
-                url = "https://api.modrinth.com/maven"
-            }
-        }
-        // forRepositories(fg.repository) // Uncomment when using ForgeGradle
-        filter {
-            includeGroup "maven.modrinth"
-        }
+    maven {
+        url = "https://api.modrinth.com/maven"
+        content { includeGroup "maven.modrinth" }
     }
 }
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
 
     // Embeddium
     implementation fg.deobf("maven.modrinth:sk9rgfiA:UTbfe5d1")
@@ -93,6 +86,13 @@ dependencies {
     // Embeddium Extra
     implementation fg.deobf("maven.modrinth:oY2B1pjg:F06DXCMX")
 
+    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.0"))
+    implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.5.0")) {
+        jarJar.ranged(it, "[0.5.0,)")
+    }
+
+    // Mixin Booster
+    implementation fg.deobf("maven.modrinth:bxn6Iwdo:rOaAYvPZ")
 }
 
 

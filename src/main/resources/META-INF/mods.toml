@@ -2,7 +2,6 @@ modLoader="javafml" #mandatory
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
 issueTrackerURL="https://github.com/break08/Xanders-Embeddium-Options/issues/" #optional
-clientSideOnly=true
 
 [[mods]] #mandatory
 modId="${mod_id}" #mandatory
@@ -15,16 +14,44 @@ authors="${mod_authors}" #optional
 accessTransformers = ["accesstransformer.cfg"]
 description='''${mod_description}'''
 
-[[dependencies.${mod_id}]] #optional
+[[dependencies."${mod_id}"]] #optional
     modId="forge"
     mandatory=true #mandatory
     versionRange="${forge_version_range}" #mandatory
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.${mod_id}]]
+[[dependencies."${mod_id}"]]
     modId="minecraft"
     mandatory=true
     versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId="yet_another_config_lib_v3" # yet another config lib
+    mandatory=true
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId="mixinbooster"
+    mandatory=true
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId="yet_another_config_lib_v3"
+    mandatory=true
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId="embeddium"
+    mandatory=true
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
