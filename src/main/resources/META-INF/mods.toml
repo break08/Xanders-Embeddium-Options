@@ -1,0 +1,30 @@
+modLoader="javafml" #mandatory
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/break08/Xanders-Embeddium-Options/issues/" #optional
+clientSideOnly=true
+
+[[mods]] #mandatory
+modId="${mod_id}" #mandatory
+version="${mod_version}" #mandatory
+displayName="${mod_name}" #mandatory
+displayURL="https://www.curseforge.com/minecraft/mc-mods/xanders-embeddium-options/" #optional
+logoFile="examplemod.png" #optional
+credits="Credit to isXander" #optional
+authors="${mod_authors}" #optional
+accessTransformers = ["accesstransformer.cfg"]
+description='''${mod_description}'''
+
+[[dependencies.${mod_id}]] #optional
+    modId="forge"
+    mandatory=true #mandatory
+    versionRange="${forge_version_range}" #mandatory
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
