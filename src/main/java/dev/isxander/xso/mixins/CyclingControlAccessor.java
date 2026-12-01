@@ -6,6 +6,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(CyclingControl.class)
 public interface CyclingControlAccessor<T extends Enum<T>> {
-    @Accessor
+    @Accessor(remap = false)
     T[] getAllowedValues();
 }

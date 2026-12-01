@@ -7,15 +7,15 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(SliderControl.class)
 public interface SliderControlAccessor {
-    @Accessor
+    @Accessor(remap = false)
     int getMin();
 
-    @Accessor
+    @Accessor(remap = false)
     int getMax();
 
-    @Accessor
+    @Accessor(remap = false)
     int getInterval();
 
-    @Accessor
+    @Accessor(remap = false)
     ControlValueFormatter getMode();
 }

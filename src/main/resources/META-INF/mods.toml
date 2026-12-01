@@ -11,7 +11,6 @@ displayURL="https://www.curseforge.com/minecraft/mc-mods/xanders-embeddium-optio
 logoFile="examplemod.png" #optional
 credits="Credit to isXander" #optional
 authors="${mod_authors}" #optional
-accessTransformers = ["accesstransformer.cfg"]
 description='''${mod_description}'''
 
 [[dependencies."${mod_id}"]] #optional

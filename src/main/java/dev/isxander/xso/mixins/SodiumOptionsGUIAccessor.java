@@ -10,9 +10,9 @@ import java.util.List;
 
 @Mixin(EmbeddiumVideoOptionsScreen.class)
 public interface SodiumOptionsGUIAccessor {
-    @Accessor
+    @Accessor(remap = false)
     List<OptionPage> getPages();
 
-    @Accessor
+    @Accessor(remap = false)
     Screen getPrevScreen();
 }

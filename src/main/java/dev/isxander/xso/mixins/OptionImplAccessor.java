@@ -8,6 +8,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(OptionImpl.class)
 public interface OptionImplAccessor<S, T> {
-    @Accessor
+    @Accessor(remap = false)
     OptionBinding<S, T> getBinding();
 }
