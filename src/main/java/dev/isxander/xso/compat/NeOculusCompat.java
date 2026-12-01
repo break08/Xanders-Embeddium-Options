@@ -12,14 +12,11 @@ import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.fml.loading.FMLPaths;
 import org.embeddedt.embeddium.api.options.structure.OptionPage;
-import org.embeddedt.embeddium.impl.gui.EmbeddiumVideoOptionsScreen;
 
 import java.io.IOException;
-import java.util.Optional;
 
 public class NeOculusCompat {
-    public static Optional<ConfigCategory> replaceShaderPackPage(EmbeddiumVideoOptionsScreen optionsGUI, OptionPage page) {
-        if (page.getName().contains(Component.translatable("options.iris.shaderPackSelection"))) {
+    public static ConfigCategory replaceShaderPackPage() {
             var shaderPackList = Option.<String>createBuilder()
                     .name(Component.translatable("options.iris.selectedShaderPack"))
                     .description(OptionDescription.of(Component.translatable("options.iris.selectedShaderPack.description")))
@@ -65,7 +62,7 @@ public class NeOculusCompat {
                     .controller((opt) -> BooleanControllerBuilder.create(opt).coloured(true).trueFalseFormatter())
                     .build();
 
-            return Optional.of(ConfigCategory.createBuilder()
+            return ConfigCategory.createBuilder()
                     .name(Component.literal("Shader Packs"))
                     .option(ButtonOption.createBuilder()
                             .name(Component.translatable("options.iris.openShaderPackScreen"))
@@ -92,10 +89,7 @@ public class NeOculusCompat {
                     .option(LabelOption.create(Component.translatable("options.iris.shaderPackOptions")))
                     .option(enableShaders)
                     .option(shaderPackList)
-                    .build());
-        }
-
-        return Optional.empty();
+                    .build();
     }
 
     public interface ShaderPageHolder {

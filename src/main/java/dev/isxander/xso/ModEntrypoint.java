@@ -1,7 +1,10 @@
 package dev.isxander.xso;
 
 import dev.isxander.xso.config.XsoConfig;
+import dev.isxander.yacl3.api.YetAnotherConfigLib;
+import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -18,5 +21,11 @@ public class ModEntrypoint {
 
     public ModEntrypoint(IEventBus modEventBus, ModContainer modContainer) {
         XsoConfig.INSTANCE.load();
+        modContainer.registerExtensionPoint(IConfigScreenFactory.class,
+                (mod, parent) -> YetAnotherConfigLib.createBuilder()
+                        .title(Component.translatable("xso.title"))
+                        .category(XsoConfig.getConfigCategory())
+                        .save(XsoConfig.INSTANCE::save)
+                        .build().generateScreen(parent));
     }
 }

@@ -4,17 +4,29 @@ import dev.isxander.yacl3.api.ConfigCategory;
 import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
-import dev.isxander.yacl3.config.ConfigInstance;
-import dev.isxander.yacl3.config.GsonConfigInstance;
+import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
+import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.fml.loading.FMLPaths;
 
 public class XsoConfig {
+    /*
     public static final ConfigInstance<XsoConfig> INSTANCE = new GsonConfigInstance<>(
             XsoConfig.class,
             FMLPaths.CONFIGDIR.get().resolve("xanders-sodium-options.json")
     );
+
+     */
+
+    public static final ConfigClassHandler<XsoConfig> INSTANCE = ConfigClassHandler.createBuilder(XsoConfig.class)
+            .id(ResourceLocation.fromNamespaceAndPath("xanders_sodium_options", "config"))
+            .serializer(config -> GsonConfigSerializerBuilder.create(config)
+                    .setPath(FMLPaths.CONFIGDIR.get().resolve("xanders-sodium-options.json"))
+                    .setJson5(true)
+                    .build())
+            .build();
 
     @SerialEntry
     public boolean enabled = true;
@@ -22,8 +34,8 @@ public class XsoConfig {
     @SerialEntry public boolean hardCrash = false;
 
     public static ConfigCategory getConfigCategory() {
-        XsoConfig config = INSTANCE.getConfig();
-        XsoConfig defaults = INSTANCE.getDefaults();
+        XsoConfig config = INSTANCE.instance();
+        XsoConfig defaults = INSTANCE.defaults();
 
         return ConfigCategory.createBuilder()
                 .name(Component.translatable("xso.title"))

@@ -42,7 +42,7 @@ public class XandersSodiumOptions {
     public static Screen wrapSodiumScreen(EmbeddiumVideoOptionsScreen sodiumOptionsGUI, List<OptionPage> pages, Screen prevScreen) {
         try {
             YetAnotherConfigLib.Builder builder = YetAnotherConfigLib.createBuilder()
-                    .title(Component.translatable("Sodium Options"));
+                    .title(Component.translatable("Embeddium Options"));
 
             AtomicReference<PlaceholderCategory> shaderPackPage = new AtomicReference<>();
             for (OptionPage page : pages) {
@@ -58,6 +58,10 @@ public class XandersSodiumOptions {
             }
 
             builder.category(XsoConfig.getConfigCategory());
+
+            if (Compat.IRIS && org.embeddedt.embeddium.impl.render.ShaderModBridge.isShaderModPresent()) {
+                builder.category(NeOculusCompat.replaceShaderPackPage());
+            }
 
             if (shaderPackPage.get() != null) {
                 builder.category(shaderPackPage.get());
@@ -102,7 +106,7 @@ public class XandersSodiumOptions {
         } catch (Exception e) {
             var exception = new IllegalStateException("Failed to convert Sodium option screen to YACL with XSO!", e);
 
-            if (XsoConfig.INSTANCE.getConfig().hardCrash) {
+            if (XsoConfig.INSTANCE.instance().hardCrash) {
                 throw exception;
             } else {
                 exception.printStackTrace();
@@ -119,13 +123,6 @@ public class XandersSodiumOptions {
     @Nullable
     private static ConfigCategory convertCategory(OptionPage page, EmbeddiumVideoOptionsScreen sodiumOptionsGUI) {
         try {
-            if (Compat.IRIS) {
-                Optional<ConfigCategory> shaderPackPage = NeOculusCompat.replaceShaderPackPage(sodiumOptionsGUI, page);
-                if (shaderPackPage.isPresent()) {
-                    return shaderPackPage.get();
-                }
-            }
-
             if (page.getName().contains(Component.literal("LambDynamicLights"))) {
                 return null;
             }
@@ -185,7 +182,7 @@ public class XandersSodiumOptions {
             //if (Compat.MORE_CULLING) MoreCullingCompat.addAvailableCheck(built, sodiumOption);
             return built;
         } catch (Exception e) {
-            if (XsoConfig.INSTANCE.getConfig().lenientOptions) {
+            if (XsoConfig.INSTANCE.instance().lenientOptions) {
                 System.out.println("Failed: " + sodiumOption.getName().getString());
                 e.printStackTrace();
                 return ButtonOption.createBuilder()
@@ -258,6 +255,6 @@ public class XandersSodiumOptions {
     }
 
     public static boolean shouldConvertGui() {
-        return XsoConfig.INSTANCE.getConfig().enabled && !errorOccured;
+        return XsoConfig.INSTANCE.instance().enabled && !errorOccured;
     }
 }

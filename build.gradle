@@ -101,8 +101,6 @@ dependencies {
 
     // Embeddium (Rubiddium) Extra
     implementation "maven.modrinth:oY2B1pjg:uOgJjIFf"
-
-
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
